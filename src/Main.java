@@ -2,11 +2,9 @@
  * Uso dos métodos para lidar com data-hora.
  */
 
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 public class Main {
     public static void main(String[] args) {
@@ -73,6 +71,8 @@ public class Main {
         LocalDateTime r4 = LocalDateTime.ofInstant(d06, ZoneId.of("Asia/Seoul"));
         System.out.println("LocalDateTime de Instant com fuso-horário de Seul = " + r4);
 
+        System.out.println("----------------------------------------------------------");
+
         System.out.println("d04 dia = " + d04.getDayOfMonth());
         System.out.println("d04 mês = " + d04.getMonthValue());
         System.out.println("d04 ano = " + d04.getYear());
@@ -80,6 +80,43 @@ public class Main {
         System.out.println("d05 hora = " + d05.getHour());
         System.out.println("d05 minuto = " + d05.getMinute());
         System.out.println("d05 segundo = " + d05.getSecond());
+
+        System.out.println("----------------------------------------------------------");
+
+        LocalDate pastWeekLocalDate = d04.minusDays(7);
+        LocalDate nextWeekLocalDate = d04.plusDays(7);
+        LocalDate nextYearLocalDate = d04.plusYears(1);
+
+        System.out.println("LocalDate d04 menos 7 dias = " + pastWeekLocalDate);
+        System.out.println("LocalDate d04 mais 7 dias = " + nextWeekLocalDate);
+        System.out.println("LocalDate d04 mais 1 ano = " + nextYearLocalDate);
+
+        LocalDateTime pastWeekLocalDateTime = d05.minusDays(7);
+        LocalDateTime nextWeekLocalDateTime = d05.plusDays(7);
+        LocalDateTime nextYearLocalDateTime = d05.plusYears(1);
+
+        System.out.println("LocalDateTime d05 menos 7 dias = " + pastWeekLocalDateTime);
+        System.out.println("LocalDateTime d05 mais 7 dias = " + nextWeekLocalDateTime);
+        System.out.println("LocalDateTime d05 mais 1 ano = " + nextYearLocalDateTime);
+
+        Instant pastWeekInstant = d06.minus(7, ChronoUnit.DAYS);
+        Instant nextWeekInstant = d06.plus(7, ChronoUnit.DAYS);
+
+        System.out.println("Instant d06 menos 7 dias = " + pastWeekInstant);
+        System.out.println("Instant d06 mais 7 dias = " + nextWeekInstant);
+
+        Duration t1 = Duration.between(pastWeekLocalDate.atTime(0, 0), d04.atTime(0, 0)); // Converte LocalDate para LocalDateTime para calcular a duração
+        // ou Duration t1 = Duration.between(pastWeekLocalDate.atStartOfDay(), d04.atStartOfDay());
+        System.out.println("Duração entre pastWeekLocalDateTime e d05 = " + t1.toDays());
+
+        Duration t2 = Duration.between(pastWeekLocalDateTime, d05);
+        System.out.println("Duração entre pastWeekLocalDateTime e d05 = " + t2.toDays());
+
+        Duration t3 = Duration.between(pastWeekInstant, d06);
+        System.out.println("Duração entre pastWeekInstant e d06 = " + t3.toDays());
+
+        Duration t4 = Duration.between(d06, pastWeekInstant);
+        System.out.println("Duração entre d06 e pastWeekInstant = " + t4.toDays()); // Imprime valor negativo porque a ordem dos parâmetros foi invertida
 
     }
 }
