@@ -61,7 +61,25 @@ public class Main {
         System.out.println("LocalDate (data específica) = " + d10);
         System.out.println("LocalDateTime (data e hora específicas) = " + d11);
 
+        LocalDate r1 = LocalDate.ofInstant(d06, ZoneId.systemDefault()); // Converte Instant para LocalDate com fuso-horário do sistema
+        System.out.println("LocalDate de Instant com fuso-horário do sistema = " + r1);
 
+        LocalDate r2 = LocalDate.ofInstant(d06, ZoneId.of("Asia/Tokyo"));
+        System.out.println("LocalDate de Instant com fuso-horário de Tóquio = " + r2);
+
+        LocalDateTime r3 = LocalDateTime.ofInstant(d06, ZoneId.of("America/Sao_Paulo"));
+        System.out.println("LocalDateTime de Instant com fuso-horário de São Paulo = " + r3);
+
+        LocalDateTime r4 = LocalDateTime.ofInstant(d06, ZoneId.of("Asia/Seoul"));
+        System.out.println("LocalDateTime de Instant com fuso-horário de Seul = " + r4);
+
+        System.out.println("d04 dia = " + d04.getDayOfMonth());
+        System.out.println("d04 mês = " + d04.getMonthValue());
+        System.out.println("d04 ano = " + d04.getYear());
+
+        System.out.println("d05 hora = " + d05.getHour());
+        System.out.println("d05 minuto = " + d05.getMinute());
+        System.out.println("d05 segundo = " + d05.getSecond());
 
     }
 }
