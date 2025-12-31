@@ -1,8 +1,14 @@
-import entities.Comment;
-import entities.Post;
+import entities.Client;
+import entities.Order;
+import entities.OrderItem;
+import entities.Product;
+import entities.enums.OrderStatus;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Scanner;
 
 /**
  * Módulo: Enumeração e Composição
@@ -10,34 +16,48 @@ import java.text.SimpleDateFormat;
 
 public class Main {
     public static void main(String[] args) throws ParseException {
+        Locale.setDefault(Locale.US);
+        Scanner sc = new Scanner(System.in);
 
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
 
-        Comment comment1 = new Comment("Have a nice trip!");
-        Comment comment2 = new Comment("Wow that's awesome!");
-        Post post1 = new Post(
-                sdf.parse("21/06/2025 13:05:44"),
-                "Traveling to New Zealand",
-                "I'm going to visit this wonderful country!",
-                12
-        );
+        System.out.println("Enter client data: ");
+        System.out.print("Name: ");
+        String clientName = sc.nextLine();
+        System.out.print("Email: ");
+        String clientEmail = sc.nextLine();
+        System.out.print("Birth date (DD/MM/YYYY): ");
+        Date clientBirthDate = sdf.parse(sc.next());
 
-        post1.addComment(comment1);
-        post1.addComment(comment2);
+        Client client = new Client(clientName, clientEmail, clientBirthDate);
 
-        Comment comment3 = new Comment("Good night");
-        Comment comment4 = new Comment("May the force be with you");
-        Post post2 = new Post(
-                sdf.parse("28/07/2025 23:14:19"),
-                "Good night guys",
-                "See you tomorrow",
-                5
-        );
+        System.out.println("Enter order data: ");
+        System.out.print("Status: ");
+        OrderStatus status = OrderStatus.valueOf(sc.next());
 
-        post2.addComment(comment3);
-        post2.addComment(comment4);
+        Order order = new Order(new Date(), status, client);
 
-        System.out.println(post1);
-        System.out.println(post2);
+        System.out.print("How many items to this order? ");
+        int quantityItem = sc.nextInt();
+
+        for (int i = 0; i < quantityItem; i++) {
+            System.out.println("Enter #" + (i + 1) + " item data:");
+            System.out.print("Product name: ");
+            String productName = sc.next();
+            System.out.print("Product price: ");
+            double productPrice = sc.nextDouble();
+            System.out.print("Quantity: ");
+            int productQuantity = sc.nextInt();
+
+            Product product = new Product(productName, productPrice);
+            OrderItem orderItem = new OrderItem(productQuantity, productPrice, product);
+
+            order.addItem(orderItem);
+        }
+
+        System.out.println();
+        System.out.println(order);
+
+        sc.close();
     }
 }
