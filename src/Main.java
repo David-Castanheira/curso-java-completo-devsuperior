@@ -1,38 +1,50 @@
-import entities.Account;
-import entities.BusinessAccount;
-import entities.SavingsAccount;
+import entities.Employee;
+import entities.OutsourcedEmployee;
 
-/**
- * Módulo: Herança e Polimorfismo
- */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
-        Account account = new Account(1001, "Alex", 0.0);
-        BusinessAccount businessAccount = new BusinessAccount(1002, "Maria", 0.0, 500.0);
+        Locale.setDefault(Locale.US);
+        Scanner sc = new Scanner(System.in);
 
-        // Upcasting
-        Account acc1 = businessAccount; // Conta empresarial também é uma conta
-        Account acc2 = new BusinessAccount(1003, "Bob", 0.0, 200.0);
-        Account acc3 = new SavingsAccount(1004, "Anna", 0.0, 0.01);
+        List<Employee> employees = new ArrayList<>();
 
-        // Downcasting
-        BusinessAccount acc4 = (BusinessAccount) acc2;
-        acc4.loan(100.0);
+        System.out.print("Enter number of employees: ");
+        int N = sc.nextInt();
 
-        //BusinessAccount acc5 = (BusinessAccount) acc3; // Operação não permitida, já que acc3 não é uma BusinessAccount
+        for (int i = 0; i < N; i++) {
+            System.out.println("Employee #" + (i + 1) + " data: ");
+            System.out.print("Outsourced (y/n)? ");
+            char ch = sc.next().charAt(0);
+            sc.nextLine();
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+            System.out.print("Hours: ");
+            int hours = sc.nextInt();
+            System.out.print("Value per hour: ");
+            double valuePerHour = sc.nextDouble();
 
-        if (acc3 instanceof BusinessAccount) {
-            BusinessAccount acc5 = (BusinessAccount) acc3;
-            acc5.loan(200.0);
-            System.out.println("Loan made!");
+            if (ch == 'y') {
+                System.out.print("Additional charge: ");
+                double additionalCharge = sc.nextDouble();
+                //Employee employee = new OutsourcedEmployee(name, hours, valuePerHour, additionalCharge);
+                employees.add(new OutsourcedEmployee(name, hours, valuePerHour, additionalCharge));
+            } else {
+                employees.add(new Employee(name, hours, valuePerHour));
+            }
         }
 
-        if (acc3 instanceof SavingsAccount) {
-            SavingsAccount acc5 = (SavingsAccount) acc3;
-            acc5.updateBalance();
-            System.out.println("Update made!");
+        System.out.println();
+        System.out.println("PAYMENTS: ");
+        for (Employee employee : employees) {
+            System.out.println(employee.getName() + "-" + "$" + String.format("%.2f", employee.payment()));
         }
+
+        sc.close();
     }
 }
