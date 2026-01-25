@@ -1,6 +1,9 @@
-import entities.Employee;
-import entities.OutsourcedEmployee;
+import entities.ImportedProduct;
+import entities.Product;
+import entities.UsedProduct;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -12,37 +15,38 @@ public class Main {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        List<Employee> employees = new ArrayList<>();
+        List<Product> products = new ArrayList<>();
 
-        System.out.print("Enter number of employees: ");
-        int N = sc.nextInt();
+        System.out.print("Enter the number of products: ");
+        int n = sc.nextInt();
 
-        for (int i = 0; i < N; i++) {
-            System.out.println("Employee #" + (i + 1) + " data: ");
-            System.out.print("Outsourced (y/n)? ");
-            char ch = sc.next().charAt(0);
-            sc.nextLine();
+        for(int i = 0; i < n; i++) {
+            System.out.println("Product # " + (i + 1) + " data:");
+            System.out.print("Common, used or imported (c/u/i)? ");
+            char typeProduct = sc.next().charAt(0);
             System.out.print("Name: ");
+            sc.nextLine();
             String name = sc.nextLine();
-            System.out.print("Hours: ");
-            int hours = sc.nextInt();
-            System.out.print("Value per hour: ");
-            double valuePerHour = sc.nextDouble();
+            System.out.print("Price: ");
+            double price = sc.nextDouble();
 
-            if (ch == 'y') {
-                System.out.print("Additional charge: ");
-                double additionalCharge = sc.nextDouble();
-                //Employee employee = new OutsourcedEmployee(name, hours, valuePerHour, additionalCharge);
-                employees.add(new OutsourcedEmployee(name, hours, valuePerHour, additionalCharge));
+            if (typeProduct == 'i') {
+                System.out.print("Customs fee: ");
+                Double customsFee = sc.nextDouble();
+                products.add(new ImportedProduct(name, price, customsFee));
+            } else if (typeProduct == 'c') {
+                products.add(new Product(name, price));
             } else {
-                employees.add(new Employee(name, hours, valuePerHour));
+                System.out.print("Manufacture date (DD/MM/YYYY): ");
+                LocalDate manufactureDate = LocalDate.parse(sc.next(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                products.add(new UsedProduct(name, price, manufactureDate));
             }
         }
 
         System.out.println();
-        System.out.println("PAYMENTS: ");
-        for (Employee employee : employees) {
-            System.out.println(employee.getName() + "-" + "$" + String.format("%.2f", employee.payment()));
+        System.out.println("PRICE TAGS: ");
+        for (Product prod : products) {
+            System.out.println(prod.priceTag());
         }
 
         sc.close();
