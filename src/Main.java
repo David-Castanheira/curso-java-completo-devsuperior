@@ -1,9 +1,8 @@
-import entities.ImportedProduct;
-import entities.Product;
-import entities.UsedProduct;
+import entities.Circle;
+import entities.Rectangle;
+import entities.Shape;
+import enums.Color;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -15,38 +14,37 @@ public class Main {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        List<Product> products = new ArrayList<>();
+        List<Shape> shapes = new ArrayList<>();
 
-        System.out.print("Enter the number of products: ");
+        System.out.print("Enter the number of shapes: ");
         int n = sc.nextInt();
 
-        for(int i = 0; i < n; i++) {
-            System.out.println("Product # " + (i + 1) + " data:");
-            System.out.print("Common, used or imported (c/u/i)? ");
-            char typeProduct = sc.next().charAt(0);
-            System.out.print("Name: ");
-            sc.nextLine();
-            String name = sc.nextLine();
-            System.out.print("Price: ");
-            double price = sc.nextDouble();
+        for (int i = 0; i < n; i ++) {
+            System.out.println("Shape #" + (i + 1) + " data: ");
+            System.out.print("Rectangle or Circle (r/c)? ");
+            char shapeChoose = sc.next().charAt(0);
+            System.out.print("Color (BLACK/BLUE/RED): ");
+            Color color = Color.valueOf(sc.next());
 
-            if (typeProduct == 'i') {
-                System.out.print("Customs fee: ");
-                Double customsFee = sc.nextDouble();
-                products.add(new ImportedProduct(name, price, customsFee));
-            } else if (typeProduct == 'c') {
-                products.add(new Product(name, price));
+            if (shapeChoose == 'r') {
+                System.out.print("Width: ");
+                double width = sc.nextDouble();
+                System.out.print("Height: ");
+                double height = sc.nextDouble();
+                shapes.add(new Rectangle(width, height, color));
             } else {
-                System.out.print("Manufacture date (DD/MM/YYYY): ");
-                LocalDate manufactureDate = LocalDate.parse(sc.next(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                products.add(new UsedProduct(name, price, manufactureDate));
+                System.out.print("Radius: ");
+                double radius = sc.nextDouble();
+                shapes.add(new Circle(radius, color));
             }
         }
 
+        sc.nextLine();
         System.out.println();
-        System.out.println("PRICE TAGS: ");
-        for (Product prod : products) {
-            System.out.println(prod.priceTag());
+        System.out.println("SHAPE AREAS: ");
+
+        for (Shape shape : shapes) {
+            System.out.printf("%.2f%n", shape.area());
         }
 
         sc.close();
