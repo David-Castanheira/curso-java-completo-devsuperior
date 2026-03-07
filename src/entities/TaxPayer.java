@@ -6,7 +6,6 @@ public abstract class TaxPayer {
     private double anualIncome;
 
     public TaxPayer() {
-
     }
 
     public TaxPayer(String name, double anualIncome) {

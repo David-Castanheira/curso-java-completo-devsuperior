@@ -5,7 +5,6 @@ public class Individual extends TaxPayer {
     private double healthExpenditures;
 
     public Individual() {
-
     }
 
     public Individual(String name, double anualIncome, double healthExpenditures) {
