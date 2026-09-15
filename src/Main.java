@@ -1,61 +1,50 @@
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Scanner;
+import model.entities.Reservation;
+import model.exceptions.CheckOutAfterCheckInException;
+import model.exceptions.FutureDatesException;
 
-import entities.Company;
-import entities.Individual;
-import entities.TaxPayer;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) throws ParseException {
+    public static void main(String[] args) {
 
-        Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        List<TaxPayer> list = new ArrayList<>();
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
-        System.out.print("Enter the number of tax payers: ");
-        int n = sc.nextInt();
+        System.out.print("Enter room number: ");
+        int roomNumber = sc.nextInt();
 
-        for (int i = 1; i <= n; i++) {
-            System.out.println("Tax payer #" + i + " data:");
-            System.out.print("Individual or company (i/c)? ");
-            char type = sc.next().charAt(0);
+        try {
+            System.out.print("Enter check-in date (dd/MM/yyyy): ");
+            Date checkIn = simpleDateFormat.parse(sc.next());
+            System.out.print("Enter check-out date (dd/MM/yyyy): ");
+            Date checkOut = simpleDateFormat.parse(sc.next());
 
-            System.out.print("Name: ");
-            sc.nextLine();
-            String name = sc.nextLine();
+            Reservation reservation = new Reservation(roomNumber, checkIn, checkOut);
+            System.out.println("Reservation: " + reservation);
+            System.out.println();
+            System.out.println("Enter data to update the reservation: ");
 
-            System.out.print("Anual income: ");
-            double income = sc.nextDouble();
+            System.out.print("Enter check-in date (dd/MM/yyyy): ");
+            checkIn = simpleDateFormat.parse(sc.next());
+            System.out.print("Enter check-out date (dd/MM/yyyy): ");
+            checkOut = simpleDateFormat.parse(sc.next());
 
-            if (type == 'i') {
-                System.out.print("Health expenditures: ");
-                double healthExpenditures = sc.nextDouble();
-                list.add(new Individual(name, income, healthExpenditures));
-            }
-
-            else {
-                System.out.print("Number of employees: ");
-                int numberOfEmployees = sc.nextInt();
-                list.add(new Company(name, income, numberOfEmployees));
-            }
+            reservation.updateDates(checkIn, checkOut);
+            System.out.println("Reservation: " + reservation);
+        } catch (ParseException e) {
+            System.out.println("Invalid date format. Please use dd/MM/yyyy.");
+        } catch (FutureDatesException e) {
+            System.out.println(e.getMessage());
+        } catch (CheckOutAfterCheckInException e) {
+            System.out.println(e.getMessage());
+        } catch (RuntimeException e) {
+            System.out.println("Unexpected error: " + e.getMessage());
         }
-
-        double sum = 0.0;
-        System.out.println();
-        System.out.println("TAXES PAID:");
-        for (TaxPayer tp : list) {
-            double tax = tp.tax();
-            System.out.println(tp.getName() + ": $ " + String.format("%.2f", tax));
-            sum += tax;
-        }
-
-        System.out.println();
-        System.out.println("TOTAL TAXES: $ " + String.format("%.2f", sum));
 
         sc.close();
     }
