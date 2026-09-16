@@ -1,49 +1,43 @@
-import model.entities.Reservation;
-import model.exceptions.CheckOutAfterCheckInException;
-import model.exceptions.FutureDatesException;
+import model.entities.Account;
+import model.exceptions.AmountMoreThanBalanceException;
+import model.exceptions.AmountMoreThanWithdrawLimitException;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
 
+        Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy");
-
-        System.out.print("Enter room number: ");
-        int roomNumber = sc.nextInt();
-
         try {
-            System.out.print("Enter check-in date (dd/MM/yyyy): ");
-            Date checkIn = simpleDateFormat.parse(sc.next());
-            System.out.print("Enter check-out date (dd/MM/yyyy): ");
-            Date checkOut = simpleDateFormat.parse(sc.next());
+            System.out.println("Enter account data");
+            System.out.print("Number: ");
+            int number = sc.nextInt();
+            System.out.print("Holder: ");
+            sc.nextLine();
+            String holder = sc.nextLine();
+            System.out.print("Initial balance: ");
+            double balance = sc.nextDouble();
+            System.out.print("Withdraw limit: ");
+            double withdrawLimit = sc.nextDouble();
 
-            Reservation reservation = new Reservation(roomNumber, checkIn, checkOut);
-            System.out.println("Reservation: " + reservation);
+            Account account = new Account(number, holder, balance, withdrawLimit);
+
             System.out.println();
-            System.out.println("Enter data to update the reservation: ");
 
-            System.out.print("Enter check-in date (dd/MM/yyyy): ");
-            checkIn = simpleDateFormat.parse(sc.next());
-            System.out.print("Enter check-out date (dd/MM/yyyy): ");
-            checkOut = simpleDateFormat.parse(sc.next());
+            System.out.print("Enter amount for withdraw: ");
+            double amount = sc.nextDouble();
 
-            reservation.updateDates(checkIn, checkOut);
-            System.out.println("Reservation: " + reservation);
-        } catch (ParseException e) {
-            System.out.println("Invalid date format. Please use dd/MM/yyyy.");
-        } catch (FutureDatesException e) {
-            System.out.println(e.getMessage());
-        } catch (CheckOutAfterCheckInException e) {
-            System.out.println(e.getMessage());
-        } catch (RuntimeException e) {
-            System.out.println("Unexpected error: " + e.getMessage());
+            account.withdraw(amount);
+            System.out.print("New balance: " + account.getBalance());
+
+        } catch (AmountMoreThanWithdrawLimitException e) {
+            System.out.println("Withdraw error: The amount exceeds withdraw limit");
+        } catch (AmountMoreThanBalanceException e) {
+            System.out.println("Withdraw error: Not enough balance");
         }
 
         sc.close();
