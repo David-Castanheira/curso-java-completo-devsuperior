@@ -1,45 +1,34 @@
-import model.entities.Account;
-import model.exceptions.AmountMoreThanBalanceException;
-import model.exceptions.AmountMoreThanWithdrawLimitException;
-
-import java.util.Locale;
+import java.io.*;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Locale.setDefault(Locale.US);
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
-        try {
-            System.out.println("Enter account data");
-            System.out.print("Number: ");
-            int number = sc.nextInt();
-            System.out.print("Holder: ");
-            sc.nextLine();
-            String holder = sc.nextLine();
-            System.out.print("Initial balance: ");
-            double balance = sc.nextDouble();
-            System.out.print("Withdraw limit: ");
-            double withdrawLimit = sc.nextDouble();
+        System.out.println("Enter the folder path of the file to read:");
+        String folderPath = scanner.nextLine();
 
-            Account account = new Account(number, holder, balance, withdrawLimit);
+        File path = new File(folderPath);
 
-            System.out.println();
-
-            System.out.print("Enter amount for withdraw: ");
-            double amount = sc.nextDouble();
-
-            account.withdraw(amount);
-            System.out.print("New balance: " + account.getBalance());
-
-        } catch (AmountMoreThanWithdrawLimitException e) {
-            System.out.println("Withdraw error: The amount exceeds withdraw limit");
-        } catch (AmountMoreThanBalanceException e) {
-            System.out.println("Withdraw error: Not enough balance");
+        File[] folders = path.listFiles(File :: isDirectory);
+        System.out.println("Folders: ");
+        for (File folder : folders) {
+            System.out.println(folder.getName());
         }
 
-        sc.close();
+        System.out.println("------------------------------");
+
+        File[] files = path.listFiles(File :: isFile);
+        System.out.println("Files: ");
+        for (File file : files) {
+            System.out.println(file.getName());
+        }
+
+        boolean success = new File(folderPath + "\\subdir").mkdir();
+        System.out.println("Subdirectory created successfully: " + success);
+
+        scanner.close();
     }
 }
