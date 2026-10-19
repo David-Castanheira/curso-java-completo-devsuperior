@@ -1,43 +1,45 @@
-import java.io.*;
+import entities.*;
+
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Scanner sc = new Scanner(System.in);
 
-        // Criar o arquivo .csv com todas as informações necessárias
-        String[] items = new String[] {"TV LED,1290.99,1", "Video Game Chair,350.50,3", "Iphone X,900.00,2", "Samsung Galaxy S10,850.00,1"};
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault());
 
-        // Adicionar o caminho do arquivo criado
-        String path = ("C:\\Users\\david\\Downloads\\items.csv");
+        System.out.println("Enter rental data");
+        System.out.print("Car model: ");
+        String carModel = sc.nextLine();
 
-        // Criar uma subpasta chamada "out"
-        String outPath = ("C:\\Users\\david\\Downloads\\out");
-        File outDirectory = new File(outPath);
+        System.out.print("Pickup (dd/MM/yyyy hh:mm): ");
+        LocalDateTime start = LocalDateTime.parse(sc.nextLine(), dateTimeFormatter);
+        System.out.print("Return (dd/MM/yyyy hh:mm): ");
+        LocalDateTime finish = LocalDateTime.parse(sc.nextLine(), dateTimeFormatter);
 
-        // Gerar um novo arquivo .csv chamado "summary.csv"
-        // Essa pasta deve ser criada a partir da pasta original do arquivo .csv
-        // O arquivo "summary.csv" deve conter apenas o nome e o valor total de cada item
-        File summaryFile = new File(outDirectory, "summary.csv");
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(summaryFile))) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
-                String line = reader.readLine();
-                while (line != null) {
-                    for (String item : items) {
-                        if (item.equals(line)) {
-                            String[] fields = item.split(",");
-                            String name = fields[0];
-                            double price = Double.parseDouble(fields[1]);
-                            int quantity = Integer.parseInt(fields[2]);
-                            double total = price * quantity;
-                            writer.write(name + "," + total);
-                            writer.newLine();
-                        }
-                    }
-                    line = reader.readLine();
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        System.out.println();
+
+        CarRental carRental = new CarRental(start, finish, new Invoice(), new Vehicle(carModel));
+
+        System.out.print("Enter price per hour: ");
+        Double priceHour = sc.nextDouble();
+        System.out.print("Enter price per day: ");
+        Double priceDay = sc.nextDouble();
+
+        RentalService rentalService = new RentalService(priceDay, priceHour, new BrazilTaxService());
+        rentalService.processInvoice(carRental);
+
+        System.out.println("INVOICE:");
+        System.out.println("Basic payment: " + String.format("%.2f", carRental.getInvoice().getBasicPayment()));
+        System.out.println("Tax: " + String.format("%.2f", carRental.getInvoice().getTax()));
+        System.out.println("Total payment: " + String.format("%.2f", carRental.getInvoice().totalPayment()));
+
+        sc.close();
     }
 }
