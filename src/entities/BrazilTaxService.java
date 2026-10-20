@@ -1,6 +1,8 @@
 package entities;
 
-public class BrazilTaxService {
+import interfaces.TaxService;
+
+public class BrazilTaxService implements TaxService {
 
     public BrazilTaxService() {
     }

@@ -1,17 +1,19 @@
 package entities;
 
+import interfaces.TaxService;
+
 import java.time.Duration;
 
 public class RentalService {
     private Double pricePerDay;
     private Double pricePerHour;
 
-    BrazilTaxService brazilTaxService;
+    TaxService brazilTaxService;
 
     public RentalService() {
     }
 
-    public RentalService(Double pricePerDay, Double pricePerHour, BrazilTaxService brazilTaxService) {
+    public RentalService(Double pricePerDay, Double pricePerHour, TaxService brazilTaxService) {
         this.pricePerDay = pricePerDay;
         this.pricePerHour = pricePerHour;
         this.brazilTaxService = brazilTaxService;
@@ -33,17 +35,17 @@ public class RentalService {
         this.pricePerHour = pricePerHour;
     }
 
-    public BrazilTaxService getBrazilTaxService() {
+    public TaxService getBrazilTaxService() {
         return brazilTaxService;
     }
 
-    public void setBrazilTaxService(BrazilTaxService brazilTaxService) {
+    public void setBrazilTaxService(TaxService brazilTaxService) {
         this.brazilTaxService = brazilTaxService;
     }
 
     public Double calculateDuration(CarRental carRental) {
         double minutes = Duration.between(carRental.getStart(), carRental.getFinish()).toMinutes();
-        double hours = minutes / 60.0;
+        Double hours = minutes / 60.0;
         return Math.ceil(hours);
     }
 
