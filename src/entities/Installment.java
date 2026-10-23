@@ -1,11 +1,9 @@
 package entities;
 
-import interfaces.OnlinePaymentService;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Installment implements OnlinePaymentService {
+public class Installment {
 
     private LocalDate dueDate;
     private Double amount;
@@ -34,16 +32,6 @@ public class Installment implements OnlinePaymentService {
 
     public void setAmount(Double amount) {
         this.amount = amount;
-    }
-
-    @Override
-    public Double interest(Double amount, Integer months) {
-        return amount * 0.01 * months;
-    }
-
-    @Override
-    public Double paymentFee(Double amount) {
-        return amount * 0.02;
     }
 
     @Override
