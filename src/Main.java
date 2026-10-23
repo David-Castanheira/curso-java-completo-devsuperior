@@ -1,8 +1,11 @@
 import entities.*;
+import interfaces.OnlinePaymentService;
+import services.ContractService;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -12,33 +15,30 @@ public class Main {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault());
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-        System.out.println("Enter rental data");
-        System.out.print("Car model: ");
-        String carModel = sc.nextLine();
+        System.out.println("Enter contract data");
+        System.out.print("Number: ");
+        Integer number = sc.nextInt();
+        System.out.print("Date (dd/MM/yyyy): ");
+        LocalDate date = LocalDate.parse(sc.next(), dateTimeFormatter);
+        System.out.print("Contract value: ");
+        Double totalValue = sc.nextDouble();
 
-        System.out.print("Pickup (dd/MM/yyyy hh:mm): ");
-        LocalDateTime start = LocalDateTime.parse(sc.nextLine(), dateTimeFormatter);
-        System.out.print("Return (dd/MM/yyyy hh:mm): ");
-        LocalDateTime finish = LocalDateTime.parse(sc.nextLine(), dateTimeFormatter);
+        Contract contract = new Contract(number, date, totalValue, new ArrayList<>());
+
+        System.out.print("Enter number of installments: ");
+        Integer numberInstallments = sc.nextInt();
+
+        ContractService contractService = new ContractService(new PaypalService());
+        contractService.processContract(contract, numberInstallments);
 
         System.out.println();
 
-        CarRental carRental = new CarRental(start, finish, new Invoice(), new Vehicle(carModel));
-
-        System.out.print("Enter price per hour: ");
-        Double priceHour = sc.nextDouble();
-        System.out.print("Enter price per day: ");
-        Double priceDay = sc.nextDouble();
-
-        RentalService rentalService = new RentalService(priceDay, priceHour, new BrazilTaxService());
-        rentalService.processInvoice(carRental);
-
-        System.out.println("INVOICE:");
-        System.out.println("Basic payment: " + String.format("%.2f", carRental.getInvoice().getBasicPayment()));
-        System.out.println("Tax: " + String.format("%.2f", carRental.getInvoice().getTax()));
-        System.out.println("Total payment: " + String.format("%.2f", carRental.getInvoice().totalPayment()));
+        System.out.println("Installments: ");
+        for (Installment installment : contract.getInstallments()) {
+            System.out.println(installment.getDueDate().format(dateTimeFormatter) + " - " + String.format("%.2f", installment.getAmount()));
+        }
 
         sc.close();
     }
