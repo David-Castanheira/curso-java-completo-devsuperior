@@ -1,17 +1,24 @@
-import entities.Circle;
-import entities.Rectangle;
-import entities.AbstractShape;
-import enums.Color;
+import entities.ComboDevice;
+import entities.Printer;
+import entities.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        AbstractShape s1 = new Circle(Color.BLACK, 2.0);
-        AbstractShape s2 = new Rectangle(Color.WHITE, 3.0, 4.0);
 
-        System.out.println("Circle color: " + s1.getColor());
-        System.out.println("Circle area: " + String.format("%.3f", s1.area()));
-        System.out.println("Rectangle color: " + s2.getColor());
-        System.out.println("Rectangle area: " + String.format("%.3f", s2.area()));
+        Printer printer = new Printer("12345");
+        printer.processDoc("My Document");
+        printer.print("My Document");
+
+        System.out.println();
+        Scanner scanner = new Scanner("67890");
+        scanner.processDoc("My Email");
+        System.out.println("Scan result: " + scanner.scan());
+
+        System.out.println();
+        ComboDevice comboDevice = new ComboDevice("54321");
+        comboDevice.processDoc("My dissertation");
+        comboDevice.print("My dissertation");
+        System.out.println("Combo scan result: " + comboDevice.scan());
     }
 }
