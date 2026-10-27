@@ -1,5 +1,4 @@
-import entities.BrazilInterestService;
-import services.InterestService;
+import services.PrintService;
 
 import java.util.Locale;
 import java.util.Scanner;
@@ -8,19 +7,21 @@ public class Main {
 
     public static void main(String[] args) {
         Locale.setDefault(Locale.US);
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Amount: ");
-        double amount = scanner.nextDouble();
-        System.out.print("Months: ");
-        int months = scanner.nextInt();
+        PrintService<Integer> service = new PrintService<>();
 
-        InterestService service = new BrazilInterestService(2.0);
-        double payment = service.payment(amount, months);
+        System.out.print("How many value? ");
+        int n = sc.nextInt();
 
-        System.out.println("Payment after " + months + " months: ");
-        System.out.println(String.format("%.2f", payment));
+        for (int i = 0; i < n; i++) {
+            Integer value = sc.nextInt();
+            service.addValue(value);
+        }
 
-        scanner.close();
+        service.print();
+        System.out.println("First: " + service.first());
+
+        sc.close();
     }
 }
