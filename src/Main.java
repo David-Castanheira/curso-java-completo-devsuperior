@@ -1,7 +1,10 @@
-import services.PrintService;
+import entities.Product;
+import services.CalculationService;
 
-import java.util.Locale;
-import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.*;
 
 public class Main {
 
@@ -9,18 +12,24 @@ public class Main {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        PrintService<Integer> service = new PrintService<>();
+        List<Product> list = new ArrayList<>();
 
-        System.out.print("How many value? ");
-        int n = sc.nextInt();
+        String path = "C:\\Users\\david\\OneDrive\\Área de Trabalho\\in.txt";
 
-        for (int i = 0; i < n; i++) {
-            Integer value = sc.nextInt();
-            service.addValue(value);
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String line = br.readLine();
+            while (line != null) {
+                String[] fields = line.split(",");
+                list.add(new Product(fields[0], Double.parseDouble(fields[1])));
+                line = br.readLine();
+            }
+
+            Product product = CalculationService.max(list);
+            System.out.println("Most expensive: " + product);
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
         }
-
-        service.print();
-        System.out.println("First: " + service.first());
 
         sc.close();
     }
