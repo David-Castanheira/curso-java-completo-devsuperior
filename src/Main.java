@@ -1,36 +1,29 @@
-import entities.Product;
-import services.CalculationService;
+import entities.Circle;
+import entities.Rectangle;
+import services.ShapeService;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
-        Locale.setDefault(Locale.US);
-        Scanner sc = new Scanner(System.in);
+        List<ShapeService> shapes = new ArrayList<>();
+        shapes.add(new Rectangle(3.0, 2.0));
+        shapes.add(new Circle(2.0));
 
-        List<Product> list = new ArrayList<>();
+        List<Circle> circles = new ArrayList<>();
+        circles.add(new Circle(2.0));
+        circles.add(new Circle(3.0));
 
-        String path = "C:\\Users\\david\\OneDrive\\Área de Trabalho\\in.txt";
+        System.out.println("Total area: " + totalArea(circles));
+    }
 
-        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
-            String line = br.readLine();
-            while (line != null) {
-                String[] fields = line.split(",");
-                list.add(new Product(fields[0], Double.parseDouble(fields[1])));
-                line = br.readLine();
-            }
-
-            Product product = CalculationService.max(list);
-            System.out.println("Most expensive: " + product);
-
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+    public static double totalArea(List<? extends ShapeService> list) {
+        double sum = 0.0;
+        for (ShapeService shape : list) {
+            sum += shape.area();
         }
-
-        sc.close();
+        return sum;
     }
 }
