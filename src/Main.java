@@ -1,29 +1,20 @@
-import entities.Circle;
-import entities.Rectangle;
-import services.ShapeService;
-
-import java.util.ArrayList;
-import java.util.List;
+import entities.Client;
 
 public class Main {
 
     public static void main(String[] args) {
-        List<ShapeService> shapes = new ArrayList<>();
-        shapes.add(new Rectangle(3.0, 2.0));
-        shapes.add(new Circle(2.0));
+        Client c1 = new Client("Maria", "maria@gmail.com");
+        Client c2 = new Client("Maria", "maria@gmail.com");
 
-        List<Circle> circles = new ArrayList<>();
-        circles.add(new Circle(2.0));
-        circles.add(new Circle(3.0));
+        //String s1 = new String("Test"); Compara referências de memória, não o conteúdo dos objetos
+        //String s2 = new String("Test");
+        String s1 = "Test";
+        String s2 = "Test";
 
-        System.out.println("Total area: " + totalArea(circles));
-    }
-
-    public static double totalArea(List<? extends ShapeService> list) {
-        double sum = 0.0;
-        for (ShapeService shape : list) {
-            sum += shape.area();
-        }
-        return sum;
+        System.out.println(c1.hashCode());
+        System.out.println(c2.hashCode());
+        System.out.println(c1.equals(c2));
+        System.out.println(c1 == c2); // Compara referências de memória, não o conteúdo dos objetos
+        System.out.println(s1 == s2); // Realiza um tratamento especial para Strings, comparando o conteúdo dos objetos
     }
 }
