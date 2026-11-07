@@ -1,26 +1,36 @@
-import java.util.Arrays;
-import java.util.Set;
-import java.util.TreeSet;
+import entities.LogEntry;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.time.Instant;
+import java.util.*;
 
 public class Main {
 
     public static void main(String[] args) {
-        Set<Integer> a = new TreeSet<>(Arrays.asList(0,2,4,5,6,8,10));
-        Set<Integer> b = new TreeSet<>(Arrays.asList(5,6,7,8,9,10));
+        Scanner scanner = new Scanner(System.in);
 
-        // Union
-        Set<Integer> c = new TreeSet<>(a);
-        c.addAll(b);
-        System.out.println(c);
+        System.out.print("Enter file full path: ");
+        String path = scanner.nextLine();
 
-        // Intersection
-        Set<Integer> d = new TreeSet<>(a);
-        d.retainAll(b);
-        System.out.println(d);
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))) {
+            Set<LogEntry> logs = new HashSet<>();
+            String line = bufferedReader.readLine();
+            while (line != null) {
+                String[] fields = line.split(" ");
+                String username = fields[0];
+                Date moment = Date.from(Instant.parse(fields[1]));
 
-        // Difference
-        Set<Integer> e = new TreeSet<>(a);
-        e.removeAll(b);
-        System.out.println(e);
+                logs.add(new LogEntry(username, moment));
+
+                line = bufferedReader.readLine();
+            }
+            System.out.println("Total users: " + logs.size());
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        scanner.close();
     }
 }
