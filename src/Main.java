@@ -1,22 +1,44 @@
-import entities.Product;
-
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        Map<Product, Double> stock = new HashMap<>();
+        Scanner scanner = new Scanner(System.in);
 
-        Product p1 = new Product("TV", 4000.00);
-        Product p2 = new Product("Notebook", 3500.00);
-        Product p3 = new Product("Tablet", 2000.00);
+        System.out.print("Enter file full path: ");
+        String path = scanner.nextLine();
 
-        stock.put(p1, 10000.00);
-        stock.put(p2, 20000.00);
-        stock.put(p3, 15000.00);
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))) {
+            Map<String, Integer> votes =  new HashMap<>();
+            String line = bufferedReader.readLine();
+            while (line != null) {
+                String[] fields = line.split(",");
+                String name = fields[0];
+                int quantityVotes = Integer.parseInt(fields[1]);
 
-        Product ps = new Product("TV", 4000.00);
+                if (votes.containsKey(name)) {
+                    int votesSoFar = votes.get(name);
+                    votes.put(name, votesSoFar + quantityVotes);
+                } else {
+                    votes.put(name, quantityVotes);
+                }
 
-        System.out.println("Contains 'ps' key: " + stock.containsKey(ps));
+                line = bufferedReader.readLine();
+            }
+
+            for (String key : votes.keySet()) {
+                System.out.println(key + ": " + votes.get(key));
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        scanner.close();
     }
 }
