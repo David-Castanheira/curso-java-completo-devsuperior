@@ -11,12 +11,8 @@ public class Main {
         products.add(new Product("Notebook", 5000.00));
         products.add(new Product("Tablet", 2500.00));
 
-        Comparator<Product> comparator = new Comparator<Product>() {
-
-            @Override
-            public int compare(Product p1, Product p2) {
-                return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());
-            }
+        Comparator<Product> comparator = (p1, p2) -> {
+            return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());
         };
 
         products.sort(comparator);
