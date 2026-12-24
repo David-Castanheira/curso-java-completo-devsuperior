@@ -25,8 +25,14 @@ public class Product {
         this.price = price;
     }
 
-    public static boolean filterProduct(Product product) {
+    // Função estática precisa receber como parâmetro o objeto
+    public static boolean staticFilterProduct(Product product) {
         return product.getPrice() >= 100.0;
+    }
+
+    // Usa como referência o próprio objeto, não precisa receber como parâmetro
+    public boolean nonStaticFilterProduct() {
+        return price >= 100.0;
     }
 
     @Override
