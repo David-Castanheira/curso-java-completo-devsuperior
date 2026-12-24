@@ -12,7 +12,8 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
-        products.removeIf(Product::nonStaticFilterProduct);
+        double min = 100.0;
+        products.removeIf(product -> product.getPrice() >= min);
 
         for (Product product : products) {
             System.out.println(product);
