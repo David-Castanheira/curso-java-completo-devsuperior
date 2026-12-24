@@ -1,4 +1,5 @@
 import entities.Product;
+import util.ProductPredicate;
 
 import java.util.*;
 
@@ -7,13 +8,12 @@ public class Main {
     public static void main(String[] args) {
         List<Product> products = new ArrayList<>();
 
-        products.add(new Product("TV", 3000.00));
-        products.add(new Product("Notebook", 5000.00));
-        products.add(new Product("Tablet", 2500.00));
+        products.add(new Product("TV", 900.00));
+        products.add(new Product("Mouse", 50.00));
+        products.add(new Product("Tablet", 350.50));
+        products.add(new Product("HD Case", 80.90));
 
-        Comparator<Product> comparator = Comparator.comparing(p -> p.getName().toUpperCase());
-
-        products.sort(comparator);
+        products.removeIf(new ProductPredicate());
 
         for (Product product : products) {
             System.out.println(product);
