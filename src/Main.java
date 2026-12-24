@@ -11,7 +11,7 @@ public class Main {
         products.add(new Product("Notebook", 5000.00));
         products.add(new Product("Tablet", 2500.00));
 
-        Comparator<Product> comparator = Comparator.comparing(Product::getName);
+        Comparator<Product> comparator = Comparator.comparing(p -> p.getName().toUpperCase());
 
         products.sort(comparator);
 
