@@ -1,3 +1,4 @@
+import entities.MyComparator;
 import entities.Product;
 
 import java.util.*;
@@ -11,7 +12,7 @@ public class Main {
         products.add(new Product("Notebook", 5000.00));
         products.add(new Product("Tablet", 2500.00));
 
-        Collections.sort(products);
+        products.sort(new MyComparator());
 
         for (Product product : products) {
             System.out.println(product);
