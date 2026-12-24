@@ -25,6 +25,10 @@ public class Product {
         this.price = price;
     }
 
+    public static boolean filterProduct(Product product) {
+        return product.getPrice() >= 100.0;
+    }
+
     @Override
     public String toString() {
         return "Product{" +

@@ -1,5 +1,4 @@
 import entities.Product;
-import util.ProductPredicate;
 
 import java.util.*;
 
@@ -13,7 +12,7 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
-        products.removeIf(new ProductPredicate());
+        products.removeIf(Product::filterProduct);
 
         for (Product product : products) {
             System.out.println(product);
