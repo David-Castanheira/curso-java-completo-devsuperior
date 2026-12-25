@@ -1,11 +1,11 @@
 import entities.Product;
-import util.PriceUpdate;
 
 import java.util.*;
 
 public class Main {
 
     public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
         List<Product> products = new ArrayList<>();
 
         products.add(new Product("TV", 900.00));
@@ -13,7 +13,7 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
-        products.forEach(new PriceUpdate());
+        products.forEach(Product::staticPriceUpdate);
 
         products.forEach(System.out::println);
     }
