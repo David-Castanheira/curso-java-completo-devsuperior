@@ -13,7 +13,7 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
-        products.forEach(Product::staticPriceUpdate);
+        products.forEach(Product::nonStaticPriceUpdate);
 
         products.forEach(System.out::println);
     }
