@@ -1,7 +1,6 @@
 import entities.Product;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 public class Main {
 
@@ -16,9 +15,7 @@ public class Main {
 
         double factor = 1.1;
 
-        Consumer<Product> consumer = p -> p.setPrice(p.getPrice() * factor);
-
-        products.forEach(consumer);
+        products.forEach(p -> p.setPrice(p.getPrice() * factor));
 
         products.forEach(System.out::println);
     }
