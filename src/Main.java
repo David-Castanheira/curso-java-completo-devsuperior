@@ -1,4 +1,5 @@
 import entities.Product;
+import util.PriceUpdate;
 
 import java.util.*;
 
@@ -12,11 +13,8 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
-        double min = 100.0;
-        products.removeIf(product -> product.getPrice() >= min);
+        products.forEach(new PriceUpdate());
 
-        for (Product product : products) {
-            System.out.println(product);
-        }
+        products.forEach(System.out::println);
     }
 }
