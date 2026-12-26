@@ -25,15 +25,6 @@ public class Product {
         this.price = price;
     }
 
-    public static void staticPriceUpdate(Product product) {
-        product.setPrice(product.getPrice() * 1.1);
-    }
-
-    public void nonStaticPriceUpdate() {
-        setPrice(getPrice() * 1.1);
-        // ou price = price * 1.1;
-    }
-
     @Override
     public String toString() {
         return "Product {" +
