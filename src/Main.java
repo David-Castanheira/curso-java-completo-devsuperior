@@ -15,7 +15,7 @@ public class Main {
         products.add(new Product("HD Case", 80.90));
 
         List<String> names = products.stream()
-                .map(Product::staticUpperCaseName)
+                .map(Product::nonStaticUpperCaseName)
                 .collect(Collectors.toList());
 
         names.forEach(System.out::println);
