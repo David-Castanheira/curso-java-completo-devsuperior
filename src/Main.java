@@ -1,5 +1,4 @@
 import entities.Product;
-import util.UpperCaseName;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -16,7 +15,7 @@ public class Main {
         products.add(new Product("HD Case", 80.90));
 
         List<String> names = products.stream()
-                .map(new UpperCaseName())
+                .map(Product::staticUpperCaseName)
                 .collect(Collectors.toList());
 
         names.forEach(System.out::println);
