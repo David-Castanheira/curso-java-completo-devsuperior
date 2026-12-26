@@ -1,6 +1,7 @@
 import entities.Product;
 
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class Main {
@@ -14,8 +15,10 @@ public class Main {
         products.add(new Product("Tablet", 350.50));
         products.add(new Product("HD Case", 80.90));
 
+        Function<Product, String> function = product -> product.getName().toUpperCase();
+
         List<String> names = products.stream()
-                .map(p -> p.getName().toUpperCase())
+                .map(function)
                 .collect(Collectors.toList());
 
         names.forEach(System.out::println);
